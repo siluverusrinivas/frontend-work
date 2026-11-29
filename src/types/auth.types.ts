@@ -17,6 +17,7 @@ export interface User {
   id: number;
   name: string;
   email: string;
+  role?: "USER" | "ADMIN";
   created_at?: string;
 }
 
@@ -24,4 +25,9 @@ export interface User {
 export interface AuthResponse {
   message: string;
   user: User;
+}
+
+export interface LoginResponse extends AuthResponse {
+  access: string;
+  refresh: string;
 }
