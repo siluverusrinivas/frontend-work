@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { getAccessToken } from "./auth.storage";
 
 const api=axios.create({
     baseURL:'/api/accounts/',
@@ -7,5 +8,12 @@ const api=axios.create({
     }
 })
 
+api.interceptors.request.use((config) => {
+    const accessToken = getAccessToken();
+    if (accessToken) {
+        config.headers.Authorization = `Bearer ${accessToken}`;
+    }
+    return config;
+});
 
 export default api;

@@ -1,26 +1,30 @@
 import { useState, type FormEvent } from "react";
 import { LoginUser } from "../../../api/auth.api";
+import { saveAuthSession } from "../../../api/auth.storage";
 
 interface LoginFormProps {
   onShowRegister: () => void;
+  onLoginSuccess: () => void;
 }
 
-const LoginForm = ({ onShowRegister }: LoginFormProps) => {
+const LoginForm = ({ onShowRegister, onLoginSuccess }: LoginFormProps) => {
   const [formData, setFormData] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
-    setMessage("");
     setIsSubmitting(true);
 
     try {
       const response = await LoginUser(formData);
-      setMessage(response.message);
+      if (!response.access || !response.refresh) {
+        throw new Error("The login response did not include both tokens.");
+      }
+      saveAuthSession(response);
       setFormData({ email: "", password: "" });
+      onLoginSuccess();
     } catch (submitError: unknown) {
       setError(
         submitError instanceof Error
@@ -68,11 +72,6 @@ const LoginForm = ({ onShowRegister }: LoginFormProps) => {
         {error && (
           <p className="auth-message auth-message--error" role="alert">
             {error}
-          </p>
-        )}
-        {message && (
-          <p className="auth-message auth-message--success" role="status">
-            {message}
           </p>
         )}
 
