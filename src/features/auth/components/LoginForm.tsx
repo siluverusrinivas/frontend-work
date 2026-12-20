@@ -86,7 +86,6 @@ const LoginForm = ({ onShowRegister, onLoginSuccess }: LoginFormProps) => {
           Create one
         </button>
       </p>
-      <h1>this is in login page</h1>
     </section>
   );
 };
