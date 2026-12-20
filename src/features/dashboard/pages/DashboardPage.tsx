@@ -22,9 +22,6 @@ const DashboardPage = ({ user, onLogout }: DashboardPageProps) => (
       <p className="dashboard-welcome">
         {user?.name ? `Welcome, ${user.name}.` : "You are signed in."}
       </p>
-      {user?.email && (
-        <p className="auth-description">You are signed in as {user.email}.</p>
-      )}
     </section>
   </main>
 );
